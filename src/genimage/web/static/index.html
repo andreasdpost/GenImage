@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="genimage-token" content="{{TOKEN}}">
+<title>GenImage</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Gen<span>Image</span></div>
+  <div class="file" id="file-info">
+    <input id="scene-name" class="scene-name" placeholder="Scene name" spellcheck="false" disabled>
+    <small id="scene-path" class="muted">No scene open</small>
+  </div>
+  <span id="dirty" class="dirty" hidden>● unsaved</span>
+  <span id="api-key" class="chip"></span>
+  <div class="toolbar">
+    <button data-action="open" title="Open scene">📂 Open</button>
+    <button data-action="reload" data-doc title="Reload file from disk">↻</button>
+    <button data-action="save" data-doc title="Save (Ctrl+S)">💾 Save</button>
+    <button data-action="save-as" data-doc title="Save as">Save as</button>
+    <span class="sep"></span>
+    <button data-action="check" data-doc title="Check for free (dry run)">✔ Check</button>
+    <button data-action="prices" data-doc title="Compare prices">€ Prices</button>
+    <button data-action="txt" data-doc title="Export prompts as TXT">⇩ TXT</button>
+    <button data-action="generate" data-doc class="primary" id="generate-button">▶ Generate</button>
+  </div>
+</header>
+
+<main id="main" hidden>
+  <aside>
+    <section>
+      <h3>Style <button class="ghost small" data-action="edit-style" title="Edit style">✎</button></h3>
+      <div class="card" id="style-card" data-action="edit-style"></div>
+    </section>
+    <section>
+      <h3>Settings <button class="ghost small" data-action="edit-settings" title="Edit settings">✎</button></h3>
+      <div class="chips clickable" id="settings-chips" data-action="edit-settings"></div>
+    </section>
+    <section id="reference-section">
+      <h3>References <span id="reference-count"></span></h3>
+      <div class="refs" id="refs"></div>
+      <p class="hint">Drag images here or click ＋. Dropped images are copied to the
+        <code>references</code> folder next to the scene.</p>
+    </section>
+  </aside>
+
+  <div class="content">
+    <div class="list-head">
+      <h2>Prompts</h2>
+      <span class="muted" id="prompt-count"></span>
+      <button class="ghost" data-action="toggle-all">All on/off</button>
+      <input id="search" type="search" placeholder="🔍 Search prompts …">
+    </div>
+    <div id="prompt-list"></div>
+    <div class="add-row" data-action="add-prompt">＋ New prompt</div>
+  </div>
+</main>
+
+<div id="empty" class="empty">
+  <div class="empty-box">
+    <h1>Gen<span>Image</span></h1>
+    <p class="muted">Open a scene file (Markdown) to edit prompts and references.</p>
+    <button class="primary big" data-action="open">📂 Open scene</button>
+    <div id="empty-recent"></div>
+  </div>
+</div>
+
+<footer id="console">
+  <div class="bar" data-action="toggle-console">
+    <span class="dot" id="run-dot"></span>
+    <span id="run-status">Ready</span>
+    <span class="spacer"></span>
+    <button class="ghost small" data-action="clear-console" title="Clear output">Clear</button>
+    <span id="console-arrow">CLI output ▴</span>
+  </div>
+  <pre id="output"></pre>
+</footer>
+
+<!-- Prompt editor -->
+<div class="overlay" id="editor-overlay">
+  <div class="editor">
+    <div class="ehead">
+      <span class="muted" id="editor-number"></span>
+      <input id="editor-title" placeholder="Prompt title" spellcheck="false">
+      <button class="switch" id="editor-active" title="Active"></button>
+      <button class="ghost" data-action="editor-prev" title="Previous prompt (Alt+←)">◀</button>
+      <button class="ghost" data-action="editor-next" title="Next prompt (Alt+→)">▶</button>
+      <button class="ghost" data-action="editor-close" title="Close (Esc)">✕</button>
+    </div>
+    <div class="ebody">
+      <div class="text-area">
+        <textarea id="editor-text" spellcheck="false" placeholder="Prompt text … insert references with #tag."></textarea>
+        <div class="editor-info">
+          <span id="editor-warning" class="warning"></span>
+          <span class="spacer"></span>
+          <span class="muted" id="editor-chars"></span>
+        </div>
+      </div>
+      <div class="side">
+        <section>
+          <h3>Insert references</h3>
+          <div id="editor-picks"></div>
+          <p class="hint">Click inserts <span class="tag">#tag</span> at the cursor position.</p>
+        </section>
+        <section>
+          <h3>Setting overrides</h3>
+          <div class="grid2" id="editor-overrides"></div>
+          <p class="hint">Empty = scene setting. Values are stored as lines in the prompt text.</p>
+        </section>
+      </div>
+    </div>
+    <div class="efoot">
+      <button class="ghost" data-action="editor-duplicate">⧉ Duplicate</button>
+      <button class="ghost danger" data-action="editor-delete">🗑 Delete</button>
+      <span class="spacer"></span>
+      <span class="kbd">Esc</span><span class="muted small-text">close</span>
+      <span class="kbd">Ctrl+S</span><span class="muted small-text">apply &amp; save</span>
+      <button data-action="editor-close">Cancel</button>
+      <button class="primary" data-action="editor-apply">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Generic dialog -->
+<div class="overlay" id="dialog-overlay">
+  <div class="dialog">
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-body"></div>
+    <div class="dialog-buttons" id="dialog-buttons"></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
