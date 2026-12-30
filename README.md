@@ -146,6 +146,15 @@ set "PIP_INDEX_URL=https://pypi.org/simple"
 .venv\Scripts\python.exe -m pip install -e ".[frontend]"
 ```
 
+## Screenshots
+
+![Prompt list with reference thumbnails](docs/assets/main_view.png)
+
+![Prompt editor with reference picker](docs/assets/prompts_view.png)
+
+![Reference editor and check output](docs/assets/reference_view.png)
+
+
 ## Documentation
 
 - [Usage](docs/usage.md#simple-scene-editor-on-windows)
